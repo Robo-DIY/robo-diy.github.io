@@ -69,7 +69,7 @@
   const speeds = root.querySelectorAll(".speed button");
   const clock = root.querySelector(".now");
 
-  let example, currentChapter = -1, playbackRate = 2;
+  let example, currentChapter = -1, playbackRate = 4;
   let inView = !("IntersectionObserver" in window);
   let userPaused = reduce;
   let pendingSeek = null;

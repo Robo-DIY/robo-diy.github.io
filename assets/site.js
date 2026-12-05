@@ -41,7 +41,9 @@
       D.agents.forEach(a => {
         const rate = 100 * g[a.id] / g.runs;
         const row = h("div", "row", `<div class="track"><div class="fill ${a.id}"></div></div><span>${Math.round(rate)}%</span>`);
-        row.querySelector(".fill").style.width = rate + "%";
+        const fill = row.querySelector(".fill");
+        fill.dataset.w = rate;
+        if (reduce) fill.style.width = rate + "%";
         const result = `${a.name}: ${g[a.id]} of ${g.runs} runs (${Math.round(rate)}%)`;
         row.title = result;
         row.setAttribute("role", "img");
@@ -54,8 +56,35 @@
   }
   drawBars($("#bars-diy"), "diy");
   drawBars($("#bars-setting"), "setting");
+  // run a callback once, the first time an element is well inside the viewport
+  function onView(node, fn, threshold) {
+    if (!node) return;
+    if (reduce || !("IntersectionObserver" in window)) { fn(); return; }
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(); } }, { threshold: threshold || 0.3 });
+    io.observe(node);
+  }
+  document.querySelectorAll("#eval .bars").forEach(host => onView(host, () => {
+    host.querySelectorAll(".fill").forEach((f, i) => setTimeout(() => { f.style.width = f.dataset.w + "%"; }, reduce ? 0 : 120 + i * 90));
+    host.classList.add("shown");
+  }, 0.35));
+  // the headline rates count up once
+  document.querySelectorAll("#eval .model-result strong").forEach(strong => {
+    const num = strong.firstChild, target = parseInt(num.textContent, 10);
+    if (!Number.isFinite(target) || reduce) return;
+    num.textContent = "0";
+    onView(strong, () => {
+      const t0 = performance.now(), dur = 1200;
+      const step = now => {
+        const q = Math.min(1, (now - t0) / dur);
+        num.textContent = String(Math.round(target * (1 - Math.pow(1 - q, 3))));
+        if (q < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, 0.6);
+  });
 
   const pageSize = 6;
+  let gridSeen = false;
   const state = { setting: "All", tools: "Any", expanded: false };
   const grid = $("#grid"), filterGroup = $("#filters"), toolFilter = $("#tool-filter");
   const counter = $("#catalog-count"), toggle = $("#catalog-toggle");
@@ -80,6 +109,7 @@
   const lead = examples.map(id => D.tasks.find(task => task.id === id)).filter(Boolean);
   const catalogue = lead.concat(D.tasks.filter(task => !examples.includes(task.id)));
 
+  const PREVIEW_RATE = 4;   // hover previews and the task dialog run at 4x: the recordings are minutes long
   function attachPreview(card, media, t) {
     let clip;
     card.addEventListener("mouseenter", () => {
@@ -90,9 +120,11 @@
         clip.loop = true;
         clip.playsInline = true;
         clip.preload = "none";
+        clip.defaultPlaybackRate = clip.playbackRate = PREVIEW_RATE;
         clip.setAttribute("aria-hidden", "true");
         clip.addEventListener("loadedmetadata", () => {
-          if (Number.isFinite(clip.duration)) clip.currentTime = clip.duration / 2;
+          clip.playbackRate = PREVIEW_RATE;
+          if (Number.isFinite(clip.duration)) clip.currentTime = clip.duration / 4;
         });
         clip.addEventListener("playing", () => {
           if (!card.isConnected || !card.matches(":hover") || dlg.open) clip.pause();
@@ -140,7 +172,10 @@
       (state.tools === "Any" || (state.tools === "3" ? t.diy >= 3 : t.diy === Number(state.tools))));
     const shown = filtered || state.expanded ? matches : matches.slice(0, pageSize);
     grid.querySelectorAll("video").forEach(v => v.pause());
-    grid.replaceChildren(...shown.map(card));
+    const cards = shown.map(card);
+    cards.forEach((c, i) => { c.style.setProperty("--i", i % 12); });
+    grid.replaceChildren(...cards);
+    if (gridSeen && !reduce) { grid.classList.remove("cards-in"); void grid.offsetWidth; grid.classList.add("cards-in"); }
     if (!matches.length) grid.append(el("p", "catalog-empty", "No tasks match these filters. Try another setting or DIY count."));
     counter.textContent = shown.length < matches.length ? shown.length + " of " + amount(matches.length, "task") : amount(matches.length, "task");
     toggle.hidden = filtered || matches.length <= pageSize;
@@ -165,12 +200,20 @@
     else $("#t-cat").focus();
   });
   render();
+  // the first time the grid comes into view, the cards rise in one after another
+  if (reduce) gridSeen = true;
+  else {
+    grid.classList.add("cards-wait");
+    onView(grid, () => { gridSeen = true; grid.classList.remove("cards-wait"); grid.classList.add("cards-in"); }, 0.12);
+  }
 
+  mv.addEventListener("loadedmetadata", () => { mv.playbackRate = PREVIEW_RATE; });
   function setVideo(src, posterSrc, note) {
     mv.pause();
     mv.poster = posterSrc;
     mv.parentElement.style.setProperty("--mount-poster", `url("${mv.poster}")`);
     mv.src = src;
+    mv.defaultPlaybackRate = mv.playbackRate = PREVIEW_RATE;
     videoNote.textContent = note;
     mv.play().catch(() => {});
   }

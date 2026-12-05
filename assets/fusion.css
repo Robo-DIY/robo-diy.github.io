@@ -197,3 +197,17 @@
 @media (max-width: 900px) { .example-spec { grid-template-columns: 1fr; } }
 @media (max-width: 575px) { .spec-card dl > div { grid-template-columns: 1fr; gap: .25rem; } }
 
+
+/* ---------- motion: cards rise in one by one, chart bars grow ---------- */
+#catalog .catalog-grid.cards-wait > .task-card { opacity: 0; }
+#catalog .catalog-grid.cards-in > .task-card { animation: rd-card .6s cubic-bezier(.2,.7,.1,1) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rd-card { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+#eval .fill { width: 0; transition: width 1s cubic-bezier(.2,.7,.1,1); }
+#eval .bars .row > span { opacity: 0; transition: opacity .5s .5s; }
+#eval .bars.shown .row > span { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #catalog .catalog-grid.cards-wait > .task-card { opacity: 1; }
+  #catalog .catalog-grid.cards-in > .task-card { animation: none; }
+  #eval .fill { transition: none; }
+  #eval .bars .row > span { opacity: 1; transition: none; }
+}
