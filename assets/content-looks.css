@@ -1,0 +1,281 @@
+/* Theme surfaces and type below the opening scene. Sizing and interaction
+   layout stay in catalog.css and research.css, including their phone rules. */
+:is(#catalog, #test, #eval, #contribute, #citation, #modal) {
+  --research-steel: var(--second);
+  --research-panel: var(--surface);
+  --content-radius: .45rem;
+  --content-control-radius: .25rem;
+  --content-line: var(--line);
+  --content-outline: var(--outline);
+  --mono: var(--type-mono);
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--type-body);
+}
+:is(#catalog, #test, #eval, #contribute, #citation, #modal) :is(h2, h3),
+#catalog .card-name,
+#eval .result-charts figcaption,
+#eval .model-result strong {
+  font-family: var(--type-heading);
+}
+#catalog .catalog-heading .catalog-count,
+#catalog .media-duration,
+#modal .task-meta,
+#eval .row span,
+#player :is(.now, .k),
+#player .speed button,
+#contribute .eyebrow,
+#contribute .proposal-example dt,
+#citation .bibtex > div,
+#citation .bibtex pre {
+  font-family: var(--type-mono);
+}
+:is(#catalog, #test, #eval, #contribute, #citation) {
+  border-color: var(--content-line);
+}
+:is(#catalog, #modal, #test, #eval, #contribute, #citation)
+  :is(a,button,select,summary,video):focus-visible {
+  outline-color: var(--accent);
+}
+
+/* Task catalogue and detail dialog */
+#catalog .catalog-filter { background: transparent; color: var(--muted); border-radius: var(--content-control-radius); }
+#catalog .catalog-filter:hover { background: var(--surface-2); color: var(--ink); }
+#catalog .catalog-filter[aria-pressed="true"],
+#modal .task-switch button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+#catalog :is(.catalog-filters,.card-media) { border-color: var(--content-line); }
+#catalog .catalog-select::after { border-color: var(--muted); }
+#catalog select {
+  color-scheme: inherit;
+  color: var(--ink);
+  border-color: var(--content-outline);
+  border-radius: var(--content-control-radius);
+  background: var(--surface);
+}
+#catalog select option { background: var(--surface); color: var(--ink); }
+#catalog .task-card { background: var(--surface); border-color: var(--content-line); border-radius: var(--content-radius); color: var(--ink); }
+#catalog .task-card:is(:hover,:focus-visible) { background: var(--surface-2); border-color: var(--accent); }
+#catalog .card-media { background: var(--surface-2); }
+#catalog .media-duration {
+  color: var(--ink);
+  border-color: var(--content-line);
+  background: var(--surface);
+  border-radius: var(--content-control-radius);
+}
+#catalog :is(.card-meta,.catalog-empty,.catalog-tool-filter) { color: var(--muted); }
+#catalog .catalog-more button,
+#modal .task-switch button,
+#modal .task-close {
+  color: var(--ink);
+  border-color: var(--content-outline);
+  background: var(--surface);
+  border-radius: var(--content-control-radius);
+}
+#catalog .catalog-more button:hover,
+#modal .task-switch button:hover:not([aria-pressed="true"]),
+#modal .task-close:hover { background: var(--surface-2); border-color: var(--accent); }
+#modal.task-dialog {
+  color-scheme: inherit;
+  color: var(--ink);
+  border-color: var(--content-outline);
+  border-radius: var(--content-radius);
+  background: var(--surface);
+}
+#modal::backdrop { background: rgb(3 8 14 / 70%); }
+#modal .task-dialog-head { color: var(--ink); background: var(--surface); border-color: var(--content-line); }
+#modal :is(.task-meta,.task-note,.task-results p,.of,dd) { color: var(--muted); }
+#modal :is(dt,caption,th,td) { color: var(--ink); }
+#modal :is(.task-details,.task-results,th,td) { border-color: var(--content-line); }
+#modal .pct { color: var(--accent); }
+#modal .luna .pct { color: var(--second); }
+
+/* Native media is a dark stage in every theme. Its surrounding UI follows
+   the active palette, including custom chapter playback controls. */
+:is(#modal,#catalog,#player) video { color-scheme: dark; background-color: #080b0e; }
+#player .ex-tabs, #player video, #player .chapters li, #player .playback { border-color: var(--content-line); }
+#player .ex-tabs button { color: var(--muted); }
+#player .ex-tabs button:is([aria-selected="true"], :hover) { color: var(--ink); }
+#player .ex-tabs button[aria-selected="true"]::after { background: var(--accent); }
+#player .chapters { scrollbar-color: var(--content-outline) transparent; }
+#player .ch { color: var(--muted); }
+#player .ch:hover, #player .ch[aria-current="step"] .t { color: var(--ink); }
+#player .ch[aria-current="step"] .k { color: var(--accent); }
+#player .playback { background: var(--surface); }
+#player .timeline button::before { background: var(--content-outline); }
+#player .timeline button:hover::before { background: var(--muted); }
+#player .timeline i { background: var(--accent); }
+#player :is(.speed button,.now,.pcap) { color: var(--muted); }
+#player :is(.play,.pcap b) { color: var(--ink); }
+#player .play:hover, #player .speed button:hover { background: var(--surface-2); color: var(--ink); }
+#player .speed button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
+#test :is(.reference-details,.reference-details details,.part-specs dt,.part-specs dd) { border-color: var(--content-line); }
+#test .part-sheet svg { background: var(--surface); border-color: var(--content-line); border-radius: var(--content-radius); }
+/* The drawing's fixed SVG presentation colors also color markers and hatch
+   strokes. Keep the actual url(#hatch) fills and stroke="none" intact. */
+#test .part-sheet svg [stroke="#acbfcc"] { stroke: var(--second); }
+#test .part-sheet svg [fill="#acbfcc"] { fill: var(--second); }
+#test .part-sheet svg [fill="#10171d"] { fill: var(--surface); }
+#test .part-sheet svg [fill="#dae5ed"] { fill: var(--ink); }
+#test .part-sheet svg [fill="#b4c1c9"] { fill: var(--muted); }
+#test .part-sheet text { font-family: var(--type-body); }
+
+/* Numeric results and chart legends use identical model colors. */
+#eval :is(.result-summary,.grp) { border-color: var(--content-line); }
+#eval .model-astra strong { color: var(--accent); }
+#eval .model-luna strong { color: var(--second); }
+#eval .chart-key .astra, #eval .fill.astra { background: var(--accent); }
+#eval .chart-key .luna, #eval .fill.luna { background: var(--second); }
+#eval .row .track { background: var(--surface-2); }
+#eval .row span { color: var(--ink); }
+
+/* Participation and bibliography */
+#contribute { background: var(--surface); }
+#contribute .eyebrow, #contribute .contribute-grid > div:first-child > p:not(.eyebrow) { color: var(--muted); }
+#contribute h2 em { color: var(--accent); }
+#contribute .proposal-example { border-color: var(--content-outline); }
+#contribute .proposal-example dl > div { border-color: var(--content-line); }
+#contribute .proposal-example dt { color: var(--accent); }
+#contribute .proposal-example dd { color: var(--ink); }
+#contribute .primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+#contribute .primary:hover { box-shadow: inset 0 0 0 1px var(--on-accent); }
+#citation .bibtex { background: var(--surface); border-color: var(--content-line); border-radius: var(--content-radius); }
+#citation .bibtex > div { background: var(--surface-2); color: var(--ink); border-color: var(--content-line); border-radius: var(--content-radius) var(--content-radius) 0 0; }
+#citation .bibtex pre { color: var(--ink); }
+#citation .bibtex button { color: var(--accent); }
+#citation .bibtex button:hover { text-decoration: underline; }
+
+/* Different finishes carry through without changing navigation or content. */
+html[data-look="blueprint"] :is(#catalog, #test, #eval, #contribute, #citation, #modal) {
+  --content-radius: .12rem;
+  --content-control-radius: .1rem;
+}
+html[data-look="blueprint"] #test .part-sheet svg {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+}
+html[data-look="paper"] :is(#catalog, #test, #eval, #contribute, #citation, #modal) {
+  --content-radius: .08rem;
+  --content-control-radius: .12rem;
+}
+html[data-look="paper"] :is(#catalog .card-name, #eval .result-charts figcaption, #contribute .proposal-example h3) {
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+html[data-look="paper"] #catalog .task-card { border-bottom-color: var(--content-outline); }
+html[data-look="porcelain"] :is(#catalog, #test, #eval, #contribute, #citation, #modal) {
+  --content-radius: .85rem;
+  --content-control-radius: .38rem;
+}
+html[data-look="porcelain"] #catalog .task-card:hover { box-shadow: 0 3px 12px color-mix(in srgb, var(--ink) 7%, transparent); }
+html[data-look="porcelain"] #eval .row .track, html[data-look="porcelain"] #eval .fill { border-radius: 5px; }
+
+/* The frame borrows the still's colors. The original recording sits above it
+   so fine tools, simulation labels and native playback controls stay sharp. */
+#catalog .media-mount {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+html[data-look="paper"] .media-mount {
+  position: relative;
+  isolation: isolate;
+  padding: var(--mat);
+  background: radial-gradient(ellipse closest-side, #e7dbbd 25%, transparent 100%);
+}
+html[data-look="paper"] .media-mount::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(var(--mat) * .7);
+  background: var(--mount-poster, none) center / 100% 100% no-repeat;
+  filter: blur(var(--mat)) saturate(.85);
+  opacity: .3;
+}
+html[data-look="paper"] #catalog .task-card,
+html[data-look="paper"] #catalog .task-card:is(:hover, :focus-visible) {
+  --mat: clamp(.8rem, 1.45vw, 1.25rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+html[data-look="paper"] #catalog .task-card:is(:hover, :focus-visible) .card-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .16em;
+}
+html[data-look="paper"] #catalog .card-media {
+  --edge-x: clamp(.6rem, 1.5vw, 1.15rem);
+  --edge-y: clamp(.28rem, .65vw, .5rem);
+  --feather: linear-gradient(90deg, #0003, #000 var(--edge-x), #000 calc(100% - var(--edge-x)), #0003),
+             linear-gradient(#0006, #000 var(--edge-y), #000 calc(100% - var(--edge-y)), #0006);
+  border: 0;
+  background: transparent;
+  -webkit-mask-image: var(--feather);
+  -webkit-mask-composite: source-in;
+  mask-image: var(--feather);
+  mask-composite: intersect;
+}
+html[data-look="paper"] #catalog .card-media.playing {
+  --edge-x: 4px;
+  --edge-y: 2px;
+}
+html[data-look="paper"] #catalog .card-text {
+  padding: .25rem calc(var(--mat) + 3.5rem) .9rem var(--mat);
+  gap: .25rem;
+}
+html[data-look="paper"] #catalog .media-duration {
+  top: calc(100% + .26rem);
+  bottom: auto;
+  right: var(--mat);
+  gap: .3rem;
+  padding: .18rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+html[data-look="paper"] #catalog .media-duration::before { color: var(--accent); }
+html[data-look="paper"] :is(#player .pv, #modal .task-video-column) {
+  --mat: clamp(.6rem, 2vw, 1.45rem);
+}
+html[data-look="paper"] :is(#player, #modal) .media-mount > video {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+}
+html[data-look="paper"] #player .playback {
+  margin-inline: var(--mat);
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+}
+html[data-look="paper"] #player .pcap { margin-inline: var(--mat); }
+@media (max-width: 540px) {
+  html[data-look="paper"] #catalog .card-text { padding-right: 4.1rem; }
+}
+@media (forced-colors: active) {
+  html[data-look="paper"] .media-mount::before { display: none; }
+  html[data-look="paper"] #catalog .card-media { -webkit-mask-image: none; mask-image: none; }
+}
+
+/* DIY chips: the number of tools a task's reference solution designs and prints */
+#catalog .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; }
+#catalog .catalog-tool-filter .diy-chip { font-size: .8rem; }
+#player .ex-tabs .diy-chip { margin-left: .4rem; font-size: .74em; }
+#player .ch .t .diy-chip { font-size: .7em; margin-right: .2rem; }
+#player .timeline .seg-diy i { background: var(--sea); }
+#player .timeline .seg-diy::before { background: color-mix(in srgb, var(--sea) 34%, var(--surface)); }
+#eval .lab b .diy-chip { display: inline-flex; color: var(--on-sea); font-size: .84rem; margin-bottom: .2rem; }
+#catalog .card-meta .diy-chip { font-size: .78rem; }
+#eval .result-finding .nw { white-space: nowrap; }
+#eval .result-finding .diy-chip { font-size: .82em; }
+#modal dd .diy-chip { font-size: .82em; }
